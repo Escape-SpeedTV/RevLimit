@@ -7,3 +7,7 @@ public record ConvertResponse (
     String unidadeEntrada,
     String unidadeSaida
 ){};
+
+//Nesse trecho, eu estou devolvendo o que foi recebido.
+//ConvertRequest: representa o que chega.
+//ConvertResponse: representa o que sai.
