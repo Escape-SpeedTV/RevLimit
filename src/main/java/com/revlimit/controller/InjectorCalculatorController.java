@@ -16,8 +16,8 @@ public class InjectorCalculatorController {
     }
 
     @PostMapping("/calculate")
-    public InjectorCalcResponse calcular(@Valid @RequestBody InjectorCalcRequest request){
-        return service.calcular(request);
+    public InjectorCalcResponse calcular(@Valid @RequestBody InjectorCalcRequest request){ //@RequestBody, ele pede ao Spring  para converter o Json enviado pelo o usuáro em um Objeto InjectorCalcRequest.
+        return service.calcular(request); //@Valid, ele pede uma validação, conforme está o DTO.
     }
 
     @PostMapping("/calculate-from-vehicle")
