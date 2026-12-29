@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rev Limit — Calculadora de Bicos</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-rev">REV</span><span class="logo-limit">LIMIT</span>
+        <span class="logo-sub">PERFORMANCE CALCULATOR</span>
+    </div>
+    <nav>
+        <a href="/index.html">Início</a>
+        <a href="/injectors.html" class="active">Bicos Injetores</a>
+        <a href="/power.html">Potência</a>
+        <a href="/converter.html">Conversor</a>
+    </nav>
+</header>
+
+<main class="page-content">
+    <h1 class="page-title">
+        CALCULADORA DE BICOS INJETORES
+        <small>Calcule a vazão necessária dos bicos injetores para sua meta de potência.</small>
+    </h1>
+
+    <div class="form-grid">
+        <div>
+            <div class="form-box">
+                <h3>1. ORIGEM DA POTÊNCIA</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="modo" value="veiculo" checked> Veículo Original</label>
+                    <label><input type="radio" name="modo" value="dinamometro"> Dinamômetro</label>
+                    <label><input type="radio" name="modo" value="desejada"> Potência Desejada</label>
+                </div>
+            </div>
+
+            <div class="form-box" id="box-veiculo">
+                <h3>2. SELECIONE O VEÍCULO</h3>
+                <div class="field">
+                    <label>Marca</label>
+                    <select id="marca">
+                        <option value="">Selecione...</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Volkswagen">Volkswagen</option>
+                        <option value="Chevrolet">Chevrolet</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="BMW">BMW</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Modelo</label>
+                    <select id="modelo" disabled>
+                        <option value="">Selecione a marca primeiro</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Ano</label>
+                    <select id="ano" disabled>
+                        <option value="">Selecione o modelo primeiro</option>
+                    </select>
+                </div>
+                <button class="btn-primary" id="btn-buscar-veiculo">🔍 BUSCAR VEÍCULO</button>
+                <div id="info-veiculo" class="info-veiculo" style="display:none;"></div>
+            </div>
+
+            <div class="form-box" id="box-dinamometro" style="display:none;">
+                <h3>2. POTÊNCIA AFERIDA NO DINAMÔMETRO</h3>
+                <div class="field">
+                    <label>Potência Aferida</label>
+                    <input type="number" id="potencia-dina" placeholder="Ex: 130">
+                </div>
+                <div class="field">
+                    <label>Unidade</label>
+                    <select id="unidade-dina">
+                        <option value="CV">CV (Cavalo - Vapor)</option>
+                        <option value="HP">HP (Horsepower)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Tipo de Dinamômetro</label>
+                    <select id="tipo-dina">
+                        <option value="CHASSIS">Chassis Dyno</option>
+                        <option value="MOTOR">Motor Dyno</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-box" id="box-desejada" style="display:none;">
+                <h3>2. META DE POTÊNCIA</h3>
+                <div class="field">
+                    <label>Potência Desejada</label>
+                    <input type="number" id="potencia-desejada" placeholder="Ex: 550">
+                </div>
+                <div class="field">
+                    <label>Unidade</label>
+                    <select id="unidade-desejada">
+                        <option value="CV">CV (Cavalo - Vapor)</option>
+                        <option value="HP">HP (Horsepower)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <h3>3. DADOS PARA CÁLCULO</h3>
+                <div class="field" id="field-qtd-bicos" style="display:none;">
+                    <label>Quantidade de Bicos</label>
+                    <input type="number" id="qtd-bicos" min="1" max="16" placeholder="Ex: 4">
+                </div>
+                <div class="field">
+                    <label>Tipo de Motor</label>
+                    <select id="tipo-motor">
+                        <option value="ASPIRADO">Aspirado</option>
+                        <option value="TURBO">Turbo</option>
+                        <option value="SUPERCHARGED">Supercharged</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Tipo de Combustível</label>
+                    <select id="tipo-combustivel">
+                        <option value="GASOLINA">Gasolina</option>
+                        <option value="ETANOL">Etanol</option>
+                        <option value="METANOL">Metanol</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Ciclo de Trabalho (Duty Cycle)</label>
+                    <select id="ciclo-trabalho">
+                        <option value="80">80% (Recomendado)</option>
+                        <option value="90">90%</option>
+                        <option value="100">100%</option>
+                    </select>
+                </div>
+                <button class="btn-primary" id="btn-calcular">🧮 CALCULAR</button>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h3>RESULTADO</h3>
+            <div id="resultado-vazio">
+                <p style="color:#666;">Preencha os dados e clique em CALCULAR</p>
+            </div>
+            <div id="resultado" style="display:none;">
+                <div class="result-value" id="res-ccmin">0</div>
+                <div class="result-unit">cc/min</div>
+                <div class="result-value" id="res-lbhr">0</div>
+                <div class="result-unit">lb/hr</div>
+                <p class="result-note" id="res-obs"></p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>Fórmulas baseadas em dados reais do mundo da preparação automotiva.</p>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/injectors.js"></script>
+</body>
+</html>
